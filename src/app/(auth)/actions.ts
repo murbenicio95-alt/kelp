@@ -67,7 +67,7 @@ export async function signUp(
     return { email, age, formError: errorMessage(error.code) };
   }
   if (!data.session) return { email, confirmEmail: true };
-  redirect("/today");
+  redirect("/survey");
 }
 
 export async function logIn(

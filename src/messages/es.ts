@@ -120,8 +120,121 @@ export const es = {
         "Las cuentas todavía no están configuradas. Falta conectar Supabase.",
     },
   },
+  // Translated from SetupOne and the Survey screens in
+  // docs/screens/02-onboarding.md, except the lines marked "not in the mockup".
+  survey: {
+    title: "Preguntas iniciales", // not in the mockup
+    progress: (position: number, total: number) =>
+      `Pregunta ${position} de ${total}.`,
+    skipHint: "Omite cualquier pregunta y cámbiala después.",
+    next: "Siguiente",
+    continue: "Continuar",
+    skip: "Omitir este paso",
+    useDefault: "Usar la opción predeterminada (gimnasio)",
+    birthday: {
+      title: "¿Cuándo es tu cumpleaños?",
+      intro:
+        "Kelp lo usa para cuidar tu seguridad y darte consejos adecuados para tu edad. Nunca se muestra en tu perfil.",
+      day: "Día",
+      month: "Mes",
+      year: "Año",
+      months: [
+        "Enero",
+        "Febrero",
+        "Marzo",
+        "Abril",
+        "Mayo",
+        "Junio",
+        "Julio",
+        "Agosto",
+        "Septiembre",
+        "Octubre",
+        "Noviembre",
+        "Diciembre",
+      ],
+    },
+    training: {
+      title: "¿Cómo entrenas?",
+      options: { home: "En casa", gym: "En el gimnasio", both: "Ambos" },
+      hints: {
+        home: "Poco o ningún equipo",
+        gym: "Equipo completo",
+        both: "Casa y gimnasio",
+      },
+    },
+    body: {
+      title: "Sobre tu cuerpo",
+      intro:
+        "Opcional. Ayuda a Kelp a elegir entrenamientos e ideas de comida. Los números nunca se juzgan.",
+      height: "Estatura",
+      heightUnits: { cm: "cm", ft: "ft" },
+      feet: "Pies", // not in the mockup
+      inches: "Pulgadas", // not in the mockup
+      weight: "Peso",
+      weightUnits: { kg: "kg", lb: "lb" },
+      preferNot: "Prefiero no decir mi peso",
+      note: "No mostramos el IMC a menos que lo pidas. Si los números te estresan, omítelos.",
+    },
+    activity: {
+      title: "¿Qué tanta actividad física haces?",
+      options: { low: "Baja", medium: "Media", high: "Alta" },
+    },
+    goals: {
+      title: "¿Qué quieres?",
+      intro: "Elige todas las opciones que quieras.",
+      options: {
+        build_muscle: "Ganar músculo",
+        lose_fat: "Perder grasa",
+        grooming: "Un arreglo personal más cuidado",
+        skin: "Mejor piel",
+        confidence: "Confianza",
+        meet_people: "Conocer gente",
+        calm_sleep: "Calma y sueño",
+        style: "Estilo",
+      },
+    },
+    practice: {
+      title: "¿Qué quieres practicar? (opcional)",
+      options: {
+        new_people: "Hablar con gente nueva",
+        friends: "Hacer amistades",
+        public_speaking: "Hablar en público",
+        interviews: "Entrevistas",
+      },
+      note: "Opcional. Solo ajusta los consejos y los cambios de palabras. Puedes cambiarlo cuando quieras.",
+    },
+    sleep: { title: "¿Cuántas horas duermes?", label: "Sueño por noche" },
+    eating: {
+      title: "Estilo de alimentación",
+      options: {
+        none: "Sin preferencia",
+        vegetarian: "Vegetariana",
+        vegan: "Vegana",
+        halal: "Halal",
+        kosher: "Kosher",
+      },
+    },
+    allergies: {
+      title: "Alergias, para que las ideas de comida sigan siendo seguras",
+    },
+    workoutTime: {
+      title: "Tiempo de entrenamiento",
+      options: { 20: "20 min", 30: "30 min", 45: "45 min", 60: "60 min" },
+    },
+    errors: {
+      future: "Esa fecha está en el futuro. Revisa el año.",
+      underAge:
+        "Kelp es para personas de 13 años en adelante. No guardamos tu cumpleaños si tienes menos edad.",
+      // Not in the mockup.
+      birthday: "Escribe una fecha completa y válida.",
+      number: "Revisa ese número.",
+      tooLong: "Usa 300 caracteres o menos.",
+      generic: "Algo no funcionó. Vuelve a probar en unos minutos.",
+    },
+  },
   today: {
     title: "Hoy",
+    changeAnswers: "Cambiar mis respuestas", // not in the mockup
   },
   dailyTip: {
     brand: "Kelp",

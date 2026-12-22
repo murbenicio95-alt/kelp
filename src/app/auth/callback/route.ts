@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   let target = "/login?link=invalid";
   if (code && supabase) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) target = "/today";
+    if (!error) target = "/survey";
   }
 
   const response = NextResponse.redirect(new URL(target, request.url));

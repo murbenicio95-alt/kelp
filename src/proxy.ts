@@ -46,5 +46,5 @@ export async function proxy(request: NextRequest) {
 // List every page that needs a session here. The landing page stays out, so it
 // remains static and never calls Supabase.
 export const config = {
-  matcher: ["/login", "/signup", "/today/:path*"],
+  matcher: ["/login", "/signup", "/today/:path*", "/survey/:path*"],
 };
