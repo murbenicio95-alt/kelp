@@ -32,6 +32,31 @@ Keep `remotion` and all `@remotion/*` packages on the same exact version. Remoti
 - Code, identifiers, comments and commits are in English.
 - **Free stack.** Everything should run on free tiers. Raise it with the user before adding a paid service or anything likely to exceed a free limit.
 
+## Rules
+
+Product and safety:
+
+- Kelp is not a dating app.
+- No looks score.
+- No face-reshaping or body-slimming filters.
+- No calorie targets for teens.
+- No loot boxes.
+- No cash payouts for kelp points.
+- No shame notifications.
+
+Content and design:
+
+- Spanish first (details under Product rules).
+- Kel's clothes never cover his eyes or mouth.
+- Avoid purple gradients, pill buttons, emoji icons, em dashes and fake counters.
+
+Required before launch:
+
+- Privacy policy
+- Terms
+- Account deletion
+- Cookie consent
+
 ## Planned stack
 
 - **Next.js**: frontend and server-side code
