@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useActionState, useState } from "react";
+import { type ReactNode, useActionState, useEffect, useState } from "react";
 import {
   FieldError,
   FormError,
@@ -400,6 +400,14 @@ export const SurveyForm = ({
     {},
   );
   const isTraining = step === "training";
+  const isBusy = pending || state.done;
+
+  // A full page load, not a redirect: if /today sent this person to the survey
+  // earlier in the visit, Next.js keeps that page and repeats its old redirect.
+  useEffect(() => {
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    if (state.done) window.location.assign("/today");
+  }, [state.done]);
 
   return (
     <form action={action} noValidate>
@@ -413,7 +421,7 @@ export const SurveyForm = ({
       </div>
       <div className="mt-6 flex flex-col gap-3">
         <FormError message={state.formError} />
-        <SubmitButton disabled={pending}>
+        <SubmitButton disabled={isBusy}>
           {isTraining ? t.next : t.continue}
         </SubmitButton>
         {step !== "birthday" && (
@@ -421,7 +429,7 @@ export const SurveyForm = ({
             type="submit"
             name="intent"
             value="skip"
-            disabled={pending}
+            disabled={isBusy}
             className="glass-button min-h-12 w-full px-4 font-semibold disabled:cursor-wait disabled:opacity-70"
           >
             {isTraining ? t.useDefault : t.skip}

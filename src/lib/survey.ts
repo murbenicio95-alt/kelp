@@ -78,9 +78,9 @@ export const nextStep = (step: SurveyStep, isUnder18: boolean) =>
     stepsFor(isUnder18).includes(later),
   );
 
-/** Where to open the survey: after the last answer, or at the start. */
+/** Where to open an unfinished survey: after the last answer. */
 export const resumeStep = (answers: SurveyAnswers | null): SurveyStep => {
-  if (!answers || answers.completed_at) return "birthday";
+  if (!answers) return "birthday";
   const last = STEPS.findLast((step) => answers[STEP_COLUMNS[step]] !== null);
-  return (last && nextStep(last, answers.is_under_18)) ?? "birthday";
+  return (last && nextStep(last, answers.is_under_18)) ?? last ?? "birthday";
 };

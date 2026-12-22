@@ -28,6 +28,14 @@ Read `AGENTS.md` before writing Next.js code: this version differs from older on
 
 Keep `remotion` and all `@remotion/*` packages on the same exact version. Remotion's bundler does not know the `@/` alias, so use relative imports in `src/remotion/`.
 
+### Running commands
+
+Run small, single-purpose shell commands that the user can read before approving. One command does one thing. Do not:
+
+- bundle several scripts or steps into one long command
+- write a script inside a shell command; create it as a file first, then run it separately
+- start background programs inside a larger command
+
 ## Project docs
 
 - `docs/design.md`: the source of truth for colors, fonts and motion. Where the Design section below differs, `docs/design.md` wins.
@@ -50,6 +58,7 @@ One question per screen at `/survey/[step]`. Questions, their order and option v
 - Answers go in `survey_answers`, one row per user, with row level security.
 - A database trigger sets `is_under_18` and rejects anyone under 13. It is recomputed only when the row is saved, so it can stay true after an 18th birthday.
 - Users under 18 are not asked their weight or offered "lose fat"; the trigger also removes both.
+- The last question opens `/today` with a full page load. With `cacheComponents`, Next.js keeps visited pages hidden, and one that redirected while rendering repeats that redirect when shown again.
 - Left out because the features do not exist: the daily reminder switch and the `SurveyPlan` summary.
 
 ## Product rules

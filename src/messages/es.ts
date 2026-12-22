@@ -228,9 +228,15 @@ export const es = {
       // Not in the mockup.
       birthday: "Escribe una fecha completa y válida.",
       number: "Revisa ese número.",
+      notSaved: "No pudimos guardar tu respuesta. Vuelve a probar.",
       tooLong: "Usa 300 caracteres o menos.",
       generic: "Algo no funcionó. Vuelve a probar en unos minutos.",
     },
+  },
+  // Not in the mockup.
+  error: {
+    message: "Algo no funcionó. Vuelve a probar en unos minutos.",
+    retry: "Volver a probar",
   },
   today: {
     title: "Hoy",

@@ -1,6 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { createClient } from "./supabase/server";
 
 /**
@@ -12,9 +13,12 @@ export async function requireUser() {
   // Checking a session compares it with the current time, so never prerender.
   await connection();
   const supabase = await createClient();
-  const { data } = supabase
+  const { data, error } = supabase
     ? await supabase.auth.getUser()
-    : { data: { user: null } };
+    : { data: { user: null }, error: null };
+
+  // Supabase could not be reached. That does not mean the person is logged out.
+  if (isAuthRetryableFetchError(error)) throw error;
 
   if (!data.user) redirect("/login");
   return { id: data.user.id, email: data.user.email ?? "" };

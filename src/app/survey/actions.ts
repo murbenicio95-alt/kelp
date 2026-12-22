@@ -27,6 +27,8 @@ export type SurveyState = {
   formError?: string;
   /** What was typed, to keep it on screen after an error. */
   values?: Record<string, string>;
+  /** The last answer is saved. The form then loads /today. */
+  done?: boolean;
 };
 
 type Parsed = { patch: Partial<SurveyAnswers> } | { error: string };
@@ -176,22 +178,25 @@ export async function saveStep(
   // The last question is the same for every age.
   if (!nextStep(step, false)) patch.completed_at = new Date().toISOString();
 
+  const columns = "is_under_18, completed_at";
   const table = supabase.from("survey_answers");
   const query =
     step === "birthday"
-      ? table.upsert({ user_id: user.id, ...patch }).select("is_under_18")
+      ? table.upsert({ user_id: user.id, ...patch }).select(columns)
       : Object.keys(patch).length > 0
-        ? table.update(patch).eq("user_id", user.id).select("is_under_18")
-        : table.select("is_under_18").eq("user_id", user.id);
-  const { data, error } = await query.maybeSingle<{ is_under_18: boolean }>();
+        ? table.update(patch).eq("user_id", user.id).select(columns)
+        : table.select(columns).eq("user_id", user.id);
+  const { data, error } = await query.maybeSingle<
+    Pick<SurveyAnswers, "is_under_18" | "completed_at">
+  >();
 
-  if (error) {
-    console.error("Saving the survey failed:", error.code);
-    return { values, formError: t.generic };
+  // No row means nothing was saved: Supabase does not report that as an error.
+  const next = data && nextStep(step, data.is_under_18);
+  if (error || !data || (!next && !data.completed_at)) {
+    console.error("Saving the survey failed:", step, error?.code ?? "no row");
+    return { values, formError: t.notSaved };
   }
-  // No row yet: the birthday comes first.
-  if (!data) redirect("/survey/birthday");
 
-  const next = nextStep(step, data.is_under_18);
-  redirect(next ? `/survey/${next}` : "/today");
+  if (next) redirect(`/survey/${next}`);
+  return { done: true };
 }

@@ -20,6 +20,11 @@ const Account = async () => {
 
   return (
     <>
+      {failed && (
+        <p role="alert" className="mb-4 text-error">
+          {es.survey.errors.generic}
+        </p>
+      )}
       <p className="text-muted">{es.auth.email}</p>
       <p className="mt-1 font-medium break-all">{user.email}</p>
       <Link
