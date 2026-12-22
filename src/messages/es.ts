@@ -80,6 +80,49 @@ export const es = {
     // Promise only a free account: the mockup has a paid tier (KelpPlus).
     closing: "Crear una cuenta será gratis.",
   },
+  // Translated from Signup and Login in docs/screens/02-onboarding.md, except
+  // the lines marked "not in the mockup".
+  auth: {
+    email: "Correo electrónico",
+    password: "Contraseña",
+    logOut: "Cerrar sesión", // not in the mockup
+    signup: {
+      title: "Crea tu cuenta",
+      // The mockup also asks to accept the Terms and Privacy Policy. Add that
+      // back, with links, once those pages exist.
+      age: "Tengo 13 años o más",
+      submit: "Crear cuenta",
+      haveAccount: "¿Ya tienes una cuenta?",
+      // Not in the mockup.
+      confirmEmail:
+        "Revisa tu correo electrónico y abre el enlace para confirmar tu cuenta.",
+    },
+    login: {
+      title: "Te damos la bienvenida de nuevo",
+      submit: "Iniciar sesión",
+      newHere: "¿Es tu primera vez aquí?",
+      startFree: "Empieza gratis",
+      // Not in the mockup.
+      invalidLink:
+        "No pudimos abrir tu sesión con ese enlace. Si ya confirmaste tu correo electrónico, inicia sesión aquí.",
+    },
+    errors: {
+      email: "Escribe un correo electrónico completo, como tu@correo.com",
+      password: "Usa al menos 8 caracteres.",
+      age: "Marca esta casilla para continuar.",
+      // Not in the mockup.
+      invalidCredentials: "El correo electrónico o la contraseña no coinciden.",
+      emailNotConfirmed:
+        "Primero confirma tu cuenta con el enlace que te enviamos por correo electrónico.",
+      tooManyAttempts: "Demasiados intentos. Espera un poco y vuelve a probar.",
+      generic: "Algo no funcionó. Vuelve a probar en unos minutos.",
+      notConfigured:
+        "Las cuentas todavía no están configuradas. Falta conectar Supabase.",
+    },
+  },
+  today: {
+    title: "Hoy",
+  },
   dailyTip: {
     brand: "Kelp",
     label: "Consejo del día",

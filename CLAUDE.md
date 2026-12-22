@@ -13,7 +13,7 @@ They are the core product but not the first build step: `docs/roadmap.md` decide
 
 ## Status
 
-What exists: a static landing page (Next.js App Router, TypeScript, Tailwind) and one hand-written sample video in `src/remotion/` (Remotion, vertical 1080x1920, 30 fps, no audio). The landing page plays it live from code with `@remotion/player` (`src/components/DailyTipPlayer.tsx`), not from the rendered MP4. That component has its own controls because Remotion's built-in ones have hardcoded English labels. Import it through `LazyDailyTipPlayer.tsx`: rendering Remotion on the server breaks `npm run build`. Supabase, Vercel, AI video generation and the planner are not set up yet. The landing page copy is translated from `DLanding` in `docs/screens/10-devices.md`, in the future tense because nothing it describes has shipped. Items in the "Now" and "Next" lists of `docs/roadmap.md` are marked "Próximamente", everything after that "Más adelante". Promise only that creating an account will be free, because a paid tier (Kelp+) is planned. Its log in, sign up, store and legal links are left out until those pages exist. Never add counters, reviews or numbers that are not real. There is no test runner; when one is added, document how to run a single test here.
+What exists: a static landing page (Next.js App Router, TypeScript, Tailwind) and one hand-written sample video in `src/remotion/` (Remotion, vertical 1080x1920, 30 fps, no audio). The landing page plays it live from code with `@remotion/player` (`src/components/DailyTipPlayer.tsx`), not from the rendered MP4. That component has its own controls because Remotion's built-in ones have hardcoded English labels. Import it through `LazyDailyTipPlayer.tsx`: rendering Remotion on the server breaks `npm run build`. Sign up, log in and log out exist (see Auth). There are no database tables yet, and AI video generation and the planner are not built. The landing page copy is translated from `DLanding` in `docs/screens/10-devices.md`, in the future tense because nothing it describes has shipped. Items in the "Now" and "Next" lists of `docs/roadmap.md` are marked "Próximamente", everything after that "Más adelante". Promise only that creating an account will be free, because a paid tier (Kelp+) is planned. Its log in, sign up, store and legal links are left out until those pages exist. Never add counters, reviews or numbers that are not real. There is no test runner; when one is added, document how to run a single test here.
 
 Read `AGENTS.md` before writing Next.js code: this version differs from older ones.
 
@@ -33,6 +33,15 @@ Keep `remotion` and all `@remotion/*` packages on the same exact version. Remoti
 - `docs/design.md`: the source of truth for colors, fonts and motion. Where the Design section below differs, `docs/design.md` wins.
 - `docs/screens.md`: index of the mockup screens. Before building a screen, read its area file in `docs/screens/` and use the exact wording there, translated as described below. Do not rewrite it.
 - `docs/roadmap.md`: decides build order: what ships in version one and what is held for later. Check it before starting a feature.
+
+## Auth
+
+Supabase email and password auth, server-side only (`@supabase/ssr`, server actions in `src/app/(auth)/actions.ts`). Settings come from `.env.local` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`), which is git-ignored and must stay that way.
+
+- Every protected page or action must call `requireUser()` from `src/lib/auth.ts`, inside `<Suspense>` for pages. Also add the path to `matcher` in `src/proxy.ts`, which refreshes the session and redirects early but is not the security check.
+- `/auth/callback` handles the email confirmation link. Its full URL must be in the redirect URLs allowed in Supabase.
+- `/today` is a placeholder that only proves login works.
+- `/signup` is not linked from the landing page. Before opening it to the public it needs the Terms and Privacy Policy agreement from the mockup, account deletion, and an email provider (Supabase's built-in one only emails project team members).
 
 ## Product rules
 
