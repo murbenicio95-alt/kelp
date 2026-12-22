@@ -1,3 +1,4 @@
+import { LazyDailyTipPlayer } from "@/components/LazyDailyTipPlayer";
 import { es } from "@/messages/es";
 
 export default function Home() {
@@ -14,6 +15,13 @@ export default function Home() {
         </p>
         <p className="font-medium text-muted">{t.status}</p>
       </header>
+
+      <section aria-labelledby="video-heading">
+        <h2 id="video-heading" className="mb-6 text-lg font-semibold">
+          {t.video.heading}
+        </h2>
+        <LazyDailyTipPlayer />
+      </section>
 
       <section aria-labelledby="features-heading">
         <h2 id="features-heading" className="text-lg font-semibold">

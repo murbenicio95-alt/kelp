@@ -11,7 +11,7 @@ Kelp is a fitness, wellness and self-improvement app. It has two core features:
 
 ## Status
 
-Only a static landing page exists (Next.js App Router, TypeScript, Tailwind). Supabase, Vercel, the daily video and the planner are not set up yet. There is no test runner; when one is added, document how to run a single test here.
+What exists: a static landing page (Next.js App Router, TypeScript, Tailwind) and one hand-written sample video in `src/remotion/` (Remotion, vertical 1080x1920, 30 fps, no audio). The landing page plays it live from code with `@remotion/player` (`src/components/DailyTipPlayer.tsx`), not from the rendered MP4. That component has its own controls because Remotion's built-in ones have hardcoded English labels. Import it through `LazyDailyTipPlayer.tsx`: rendering Remotion on the server breaks `npm run build`. Supabase, Vercel, AI video generation and the planner are not set up yet. There is no test runner; when one is added, document how to run a single test here.
 
 Read `AGENTS.md` before writing Next.js code: this version differs from older ones.
 
@@ -21,6 +21,10 @@ Read `AGENTS.md` before writing Next.js code: this version differs from older on
 - `npm run dev`: run locally at http://localhost:3000
 - `npm run build`: production build, including type checking
 - `npm run lint`: ESLint
+- `npm run video:preview`: open the sample video in Remotion Studio
+- `npm run video:render`: render it to `out/daily-tip.mp4` (git-ignored)
+
+Keep `remotion` and all `@remotion/*` packages on the same exact version. Remotion's bundler does not know the `@/` alias, so use relative imports in `src/remotion/`.
 
 ## Product rules
 

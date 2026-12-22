@@ -8,6 +8,13 @@ export const es = {
     title: "Kelp",
     tagline: "Fitness, bienestar y crecimiento personal, un día a la vez.",
     status: "Próximamente",
+    video: {
+      heading: "Video de muestra",
+      play: "Reproducir",
+      pause: "Pausar",
+      seek: "Posición del video",
+      timeSeparator: "de",
+    },
     featuresHeading: "Qué incluirá Kelp",
     features: [
       {
@@ -21,5 +28,34 @@ export const es = {
           "La semana de entrenamiento, organizada: empuje/tirón/piernas, torso/pierna o cuerpo completo.",
       },
     ],
+  },
+  dailyTip: {
+    brand: "Kelp",
+    label: "Consejo del día",
+    problem: {
+      heading: "¿Sentadillas demasiado rápidas?",
+      body: "Con prisa, es más fácil perder el control del movimiento.",
+    },
+    tip: {
+      heading: "Bajar en 3 segundos",
+      body: "Una bajada lenta ayuda a mantener la técnica y hace trabajar más a los músculos.",
+    },
+    practice: {
+      heading: "4 repeticiones",
+      repetition: "Repetición",
+      down: "Bajar",
+      hold: "Pausa",
+      up: "Subir",
+    },
+    recap: {
+      heading: "Para recordar",
+      points: [
+        "Bajar en 3 segundos",
+        "Pausa de 1 segundo",
+        "Subir con control",
+      ],
+      safety: "Si aparece dolor, detener el ejercicio.",
+    },
+    outro: "Hasta mañana",
   },
 };

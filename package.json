@@ -6,12 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "video:preview": "remotion studio src/remotion/index.ts",
+    "video:render": "remotion render src/remotion/index.ts DailyTip out/daily-tip.mp4"
   },
   "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/player": "4.0.551",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
