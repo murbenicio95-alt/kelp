@@ -8,6 +8,7 @@ export const es = {
     title: "Kelp",
     tagline: "Fitness, bienestar y crecimiento personal, un día a la vez.",
     status: "Próximamente",
+    mascotLabel: "Kel, la mascota de Kelp",
     video: {
       heading: "Video de muestra",
       play: "Reproducir",

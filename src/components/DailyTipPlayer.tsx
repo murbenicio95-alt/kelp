@@ -1,6 +1,12 @@
 "use client";
 
-import { type RefObject, useEffect, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type RefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Player, type PlayerRef } from "@remotion/player";
 import { Freeze } from "remotion";
 import { es } from "@/messages/es";
@@ -25,8 +31,10 @@ const formatTime = (frame: number) => {
 // Remotion's built-in controls have hardcoded English labels, so we use our own.
 const Controls = ({
   playerRef,
+  onSeek,
 }: {
   playerRef: RefObject<PlayerRef | null>;
+  onSeek: () => void;
 }) => {
   const [playing, setPlaying] = useState(false);
   const [frame, setFrame] = useState(0);
@@ -53,13 +61,14 @@ const Controls = ({
   }, [playerRef]);
 
   const total = formatTime(DURATION_IN_FRAMES);
+  const progress = `${(frame / (DURATION_IN_FRAMES - 1)) * 100}%`;
 
   return (
     <div className="mt-4 flex items-center gap-4">
       <button
         type="button"
         onClick={(event) => playerRef.current?.toggle(event)}
-        className="min-h-11 min-w-28 cursor-pointer rounded-md bg-accent px-4 font-medium text-background"
+        className="glass-button min-h-11 min-w-28 px-4 font-semibold"
       >
         {playing ? t.pause : t.play}
       </button>
@@ -69,12 +78,14 @@ const Controls = ({
         max={DURATION_IN_FRAMES - 1}
         step={1}
         value={frame}
-        onChange={(event) =>
-          playerRef.current?.seekTo(Number(event.target.value))
-        }
+        onChange={(event) => {
+          playerRef.current?.seekTo(Number(event.target.value));
+          onSeek();
+        }}
         aria-label={t.seek}
         aria-valuetext={`${formatTime(frame)} ${t.timeSeparator} ${total}`}
-        className="h-11 min-w-0 flex-1 cursor-pointer accent-accent"
+        className="seek-slider h-11 min-w-0 flex-1"
+        style={{ "--progress": progress } as CSSProperties}
       />
       <span className="text-sm text-muted tabular-nums">
         {formatTime(frame)}
@@ -91,6 +102,8 @@ const renderPoster = () => (
 
 export const DailyTipPlayer = () => {
   const playerRef = useRef<PlayerRef>(null);
+  // Seeking before the first play must also reveal the video.
+  const [hasSeeked, setHasSeeked] = useState(false);
 
   return (
     <div className="w-full max-w-xs">
@@ -105,12 +118,12 @@ export const DailyTipPlayer = () => {
         moveToBeginningWhenEnded={false}
         renderPoster={renderPoster}
         posterFillMode="composition-size"
-        showPosterWhenUnplayed
+        showPosterWhenUnplayed={!hasSeeked}
         showPosterWhenEnded
-        className="rounded-xl"
+        className="rounded-xl ring-1 ring-line"
         style={{ width: "100%" }}
       />
-      <Controls playerRef={playerRef} />
+      <Controls playerRef={playerRef} onSeek={() => setHasSeeked(true)} />
     </div>
   );
 };

@@ -57,6 +57,20 @@ Required before launch:
 - Account deletion
 - Cookie consent
 
+## Design
+
+- **Kel**: the mascot, a small green kelp character with a leaf crown.
+- **Kelpo**: Kel's buff gym version.
+- **Clothing**: drawn as layers that never cover Kel's eyes or mouth.
+- **Background**: dark teal gradient, `#0B3B3C` (top) to `#062426` (bottom).
+- **Text**: `#EAFBF3`, muted `#C6E8DC`.
+- **Accent greens**: `#3FE0A0` and `#18BE7A`.
+- **Borders** `#1B6666`, **warning** `#F2C14E`, **error** `#FF9C94`.
+- **Fonts**: Bricolage Grotesque for headings, Figtree for body text.
+- **Buttons**: translucent glass with background blur, not pill-shaped (see Rules).
+
+Colors and fonts are defined as Tailwind tokens in `src/app/globals.css`; use those instead of hex values. `src/components/Kel.tsx` is a first draft of Kel; Kelpo is not drawn yet. The scenes inside the sample video do not follow this section yet.
+
 ## Planned stack
 
 - **Next.js**: frontend and server-side code

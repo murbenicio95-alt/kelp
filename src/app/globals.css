@@ -1,33 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4f7f2;
-  --foreground: #14281f;
-  --muted: #4a6156;
-  --accent: #1f6b4a;
-  --line: #cbd8cd;
+  color-scheme: dark;
+  --background-top: #0b3b3c;
+  --background-bottom: #062426;
+  --foreground: #eafbf3;
+  --muted: #c6e8dc;
+  --accent: #3fe0a0;
+  --accent-deep: #18be7a;
+  --line: #1b6666;
+  --warning: #f2c14e;
+  --error: #ff9c94;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--background-bottom);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
   --color-line: var(--line);
-  --font-sans: var(--font-geist-sans);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-figtree);
+  --font-heading: var(--font-bricolage);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0d1a14;
-    --foreground: #e6efe8;
-    --muted: #a3b8ab;
-    --accent: #7fd0a5;
-    --line: #294236;
+@layer base {
+  html {
+    background-color: var(--background-bottom);
+  }
+
+  body {
+    background-image: linear-gradient(
+      var(--background-top),
+      var(--background-bottom)
+    );
+    color: var(--foreground);
+    font-family: var(--font-figtree), sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-bricolage), sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
+/* Range input. Set --progress (0% to 100%) to fill the played part. */
+@utility seek-slider {
+  appearance: none;
+  background: linear-gradient(
+      to right,
+      var(--accent-deep) var(--progress, 0%),
+      var(--line) var(--progress, 0%)
+    )
+    center / 100% 6px no-repeat;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  &::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+@utility glass-button {
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 0.625rem;
+  background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  backdrop-filter: blur(12px);
   color: var(--foreground);
+  cursor: pointer;
+  transition: background-color 150ms;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  }
 }
