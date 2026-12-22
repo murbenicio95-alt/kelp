@@ -1,0 +1,508 @@
+# Reference boards (not app screens)
+
+Every screen below exists in the Kelp mockup. The bullets are the actual
+text and controls on that screen. Build these, do not invent new wording.
+
+## TB0
+
+- Toolbox: Your day and setup
+- Pin any tool to Today. Tap and hold to move it.
+- One small win
+- Walk 3 times
+- Everything else is hidden this week
+- Coach tone
+- Hype
+- Calm
+- Minimal
+- Time budget
+- 35 min
+- a day: 20 train, 10 skin, 5 calm
+- Goal check, week 8
+- 2 of 3 goals on track
+- Update your goals?
+- Accessibility
+- Large text
+- Captions
+- Digest
+- 1 a day
+- instead of 6 pings
+- Smart reminders
+- 6:30 pm
+- your best workout time
+- Backup
+- Backed up
+- today, 8:12 am
+- Web push
+- Streak alerts
+- Weekly recap
+- Watch complication
+- day streak
+
+## TB1
+
+- Toolbox: Training
+- Pin any tool to Today. Tap and hold to move it.
+- Voice-guided sets
+- Kel counts reps out loud
+- Superset builder
+- A1 Bench press
+- A2 Row
+- Rest 90 sec
+- Rest timer
+- sound and haptic on
+- Form cues
+- Shoulders back
+- Feet planted
+- Slow lowering
+- Equipment profile
+- Home
+- Gym A
+- Gym B
+- Warm-up sets
+- Work set 70 kg
+- 40, 55, 65 kg
+- 3 ramp-up sets
+- Estimated max
+- 70 kg x 6
+- 84 kg
+- an estimate, not a test
+- First week at the gym
+- Learn 3 machines
+- Wipe equipment
+- Ask before sharing
+- Lift recorder
+- Today
+- 0.5x
+- Last week
+- Desk break
+- 2 min
+- neck, wrists, hips
+
+## TB2
+
+- Toolbox: Training and food
+- Pin any tool to Today. Tap and hold to move it.
+- Walk challenge
+- 5,600 of 8,000 steps
+- a gentle goal
+- Stretch of the day
+- "Hip flexor stretch, 30 sec each side"
+- Common aches
+- Sore 1 to 2 days: normal
+- Sharp pain: stop
+- Joint pain: see a pro
+- Trainer plans
+- Free
+- Starter
+- Paid
+- Advanced
+- Skill clip review
+- 3 tips
+- from your handstand clip
+- Pull-up builder
+- Band pull-ups
+- Negatives, 5 sec
+- First rep
+- Flexibility goal
+- Splits: 40%
+- 3 min a day
+- 10-minute meals
+- Egg wrap
+- Tuna rice bowl
+- Yogurt bowl
+- Meal prep
+- Cook Sun, Wed, Fri
+- Eating out
+- Grilled, not fried
+- Add a vegetable
+- Water first
+
+## TB3
+
+- Toolbox: Food, sleep, mind
+- Pin any tool to Today. Tap and hold to move it.
+- Snack swaps
+- Chips
+- Popcorn
+- Soda
+- Sparkling water
+- Supplement guide
+- Creatine: strong evidence
+- Vitamin D: ask a doctor
+- Most others: skip
+- Caffeine
+- 2 cups, last at 1 pm
+- cutoff 2 pm
+- Water bottle
+- 1.2 L
+- bottle synced
+- Nap timer
+- 20 min
+- plus 5 min to wake up
+- Sleep debt
+- -2.5 h
+- this week, catch up gently
+- Bedtime routine
+- Screens off
+- Calm minute
+- Lights low
+- Travel sleep
+- Shift light early
+- Short naps
+- Hydrate
+- Mood week
+- Best day: Friday
+- Grounding 5-4-3-2-1
+- 5 things you see
+- 4 you can touch
+- 3 you hear
+
+## TB4
+
+- Toolbox: Mind, skin, hair
+- Pin any tool to Today. Tap and hold to move it.
+- Self-talk coach
+- Harsh
+- I am bad at this
+- Kinder
+- I am learning
+- Body image space
+- "Your body is a tool, not a verdict."
+- Goal wizard
+- Pick one thing
+- Make it tiny
+- Set a day
+- Habit stack
+- After coffee: SPF
+- After SPF: 3 breaths
+- After gym: stretch
+- My why
+- "So I can play with my kids without getting tired."
+- Mask schedule
+- Tuesday and Friday
+- Product expiry
+- Sunscreen: 2 months
+- Cleanser: 8 months
+- Serum: used up
+- Patch test
+- Dab behind the ear
+- Wait 24 hours
+- Check for redness
+- Travel kit
+- Cleanser
+- SPF
+- Lip balm
+- Moisturizer
+- Hair type
+- Straight
+- Wavy
+- Curly
+- Coily
+
+## TB5
+
+- Toolbox: Hair, style, scent
+- Pin any tool to Today. Tap and hold to move it.
+- Scalp and hair
+- See a doctor
+- if hair loss is sudden or patchy
+- Shaving
+- Warm water first
+- With the grain
+- Cold rinse
+- Outfit generator
+- Rain, 14 C
+- Overshirt
+- Plus
+- Dark jeans
+- Gap list
+- Brown boots
+- 1 gap left, $$ budget
+- Care guide
+- Cold wash
+- Air dry
+- Fix a button
+- Shoe care
+- Brush off dirt
+- Dry, no heater
+- Rotate pairs
+- Accessories
+- Belt
+- Watch
+- Bag
+- Seasonal swap
+- Nov 30
+- pack away summer clothes
+- Layering scents
+- Day
+- Citrus
+- Night
+- Woody
+- Scent notes
+- Top: first 15 min
+- Heart: about an hour
+- Base: for hours
+
+## TB6
+
+- Toolbox: Social skills
+- Pin any tool to Today. Tap and hold to move it.
+- Small talk
+- How was your weekend?
+- Seen anything good?
+- What are you working on?
+- Active listening
+- Face them
+- Nod, then ask
+- Repeat key words
+- Greetings
+- Mexico
+- Handshake or hug
+- Japan
+- A small bow
+- Eye contact
+- 3 sec
+- hold, then look away
+- 10-second intro
+- "Hi, I'm Sam. I lift, and I'm learning guitar."
+- Join a group
+- Listen first
+- Add one comment
+- Ask a question
+- Compliments
+- Vague
+- Nice shirt
+- Specific
+- That color suits you
+- Apologize well
+- Say what happened
+- Say sorry
+- Offer a fix
+- Ask for help
+- "Can you show me how this machine works?"
+- Voice warm-up
+- Hum for 20 sec
+- Lip trill
+- Read aloud, slowly
+
+## TB7
+
+- Toolbox: Community and play
+- Pin any tool to Today. Tap and hold to move it.
+- Creator academy
+- Lesson 3 of 10
+- Hook in 3 seconds
+- Free templates
+- Skin routine
+- 3 clips
+- Gym PR
+- 2 clips
+- Collab requests
+- 2 new
+- from creators you follow
+- Weekly theme
+- Posture week
+- post a 15 sec tip
+- Topic follows
+- Skin
+- Lifting
+- Style
+- Calm
+- Your report helped
+- "The video you reported was removed. Thank you."
+- Accuracy badge
+- Sources cited
+- on 9 of 10 videos
+- Duet chain
+- Start
+- Maya
+- Next
+- You
+- Team boss
+- Lazy Monday: 64% HP
+- 3 of 4 squad trained
+- Story season
+- "Chapter 2: Kel finds the sunken gym."
+
+## TB8
+
+- Toolbox: Play and AI
+- Pin any tool to Today. Tap and hold to move it.
+- Bubble game
+- Pop 10
+- a 60 second break
+- Collectible pets
+- Duck
+- Crab
+- Seal
+- Room contest
+- Cozy cave
+- this week, cosmetic only
+- Plant kelp
+- Sample
+- only after a vetted partner is named
+- Form feedback
+- Back stays flat
+- Elbows tucked
+- Depth looks good
+- Meal swap
+- No dairy
+- Soy yogurt
+- No eggs
+- Tofu scramble
+- Outfit from wardrobe
+- 3 outfits
+- from what you own, rainy day
+- Explain why
+- "Why this? You slept 6 hours, so today is lighter."
+- Tone check
+- Draft
+- You are wrong
+- Kinder
+- I see it differently
+- Pronunciation
+- try: quesadilla
+
+## TB9
+
+- Toolbox: Family, languages, trust
+- Pin any tool to Today. Tap and hold to move it.
+- Family accounts
+- Mom
+- Sam
+- Ana
+- Dialects
+- PT-BR
+- PT-PT
+- FR-CA
+- AR
+- Ramadan mode
+- Pre-dawn meal
+- Light workout after iftar
+- Sleep in two parts
+- Local gyms
+- Gyms near you
+- Open hours
+- Day passes
+- Weather plan
+- Hot, 34 C
+- train indoors, drink more
+- Local help
+- Find help
+- helplines for your country
+- Creator rules
+- Be honest
+- Cite sources
+- No body-shaming
+- Transparency
+- Q4 report
+- reports and removals
+- Bug bounty
+- Found a bug?
+- report it, earn kelp
+- Accessibility audit
+- 90% checked
+- before launch
+
+## EngageDesign
+
+- ENGAGEMENT DESIGN
+- A hook loop with a conscience
+- TRIGGER
+- Daily video, one caring reminder, lock-screen widget.
+- ACTION
+- One tap starts a 10 minute loop: watch, move, calm.
+- REWARD
+- Kelp, Kel reacts, level progress, a daily discovery.
+- INVESTMENT
+- Your Kel, wardrobe, plan, journal and squad.
+- Rules we will not break
+- Never send shame or fake urgency.
+- One calm reminder a day, at most.
+- Rewards for effort, never for looks.
+- Ten minutes is a full win.
+- Teens: no ranking, spending off, no personalized ads.
+- Every number you see is yours to hide.
+- Numbers to watch
+- FIRST SESSION
+- Reach a first win in 60 seconds.
+- DAY 1
+- Aim for 25% or more.
+- DAY 7
+- Aim for 12% or more.
+- DAY 30
+- Aim for 8% or more.
+- What the research says
+- Many apps lose most users within a month.
+- Day-30 retention for health and fitness apps is only about 3% to 8% across reports. The first session matters most.
+- People quit when it feels like a chore.
+- Surveys list lost motivation, tracking effort, slow progress and cost. Apps that feel demanding get dropped.
+- Lasting habits come from inside.
+- Self-determination research: people stick when they feel choice, competence and connection.
+- Streaks work, but fear backfires.
+- Streak freezes helped Duolingo users keep going. One missed day does not break a habit, so Kelp restarts kindly.
+- Gamification helps a little, at first.
+- Reviews find small to moderate short-term gains and less proof of long-term effects.
+
+## UsabilityAudit
+
+- USABILITY AUDIT
+- What I tested and fixed
+- 25 screens, 612 pieces of text, 179 buttons and fields, checked by a script against WCAG contrast and touch-target rules.
+- CHECK
+- BEFORE
+- AFTER
+- WHAT CHANGED
+- Text that failed contrast
+- Lighter muted text, brighter green text, stronger active tab. 13 left outside the toolbox page, mostly text on photos.
+- Text under 12 px
+- Raised to 12 px. 40 left are on the toolbox catalog, which needs larger type in the real app.
+- Checkboxes under 24 px
+- Enlarged. WCAG 2.2 asks for at least 24 px.
+- Controls under 44 px
+- Not fixed in the mockup. The build must add 44 px hit areas.
+- RULES FOR THE BUILD
+- Body text 14 px or larger. Nothing under 12 px. Buttons at least 44 px. Muted text on dark glass needs a 4.5 to 1 ratio.
+- NOT TESTED
+- Real devices, screen readers, color-blind modes, and motion settings. A script cannot replace people.
+- NEXT
+- Run an automated checker such as axe on the real app, then test with 5 real people before launch.
+
+## LawMap
+
+- DESIGN LAWS
+- Which laws the mockup follows
+- LAW
+- IDEA
+- IN THE MOCKUP
+- Hick's law
+- Fewer choices, faster decisions
+- Yes. Today shows one action (TodayOne). Setup now asks one question at a time (SetupOne).
+- Fitts's law
+- Big, close targets are easier to hit
+- Partly. 44 px rule written; about 72 controls still under 44 px. Needs a hand pass.
+- Jakob's law
+- People expect familiar patterns
+- Yes. Standard tab bar, back arrow, bottom navigation, familiar buttons.
+- Miller's law
+- Chunk information into small groups
+- Yes. Lists of 3 to 5, Toolbox in groups of 10, progress in chunks.
+- Peak-end rule
+- People judge by peak and ending
+- Yes. DayComplete and LevelUp give a high ending; calm minute ends sessions.
+- Doherty threshold
+- Respond within 0.4 s
+- Added as a rule (FeedbackSpeed). Build must measure it.
+- Tesler's law
+- Keep complexity in the system, not the user
+- Yes. Plan is built for you; Ask Kel and auto captions handle detail.
+- Aesthetic-usability
+- Pretty designs feel easier
+- Yes. Consistent glass, color and spacing across screens.
+- Von Restorff effect
+- The different item is remembered
+- Yes. The green Start button and the one highlighted choice stand out.
+- Goal-gradient effect
+- Progress toward a goal speeds action
+- Yes. Level bars, "1 of 3", day progress, streak rings.
+- Open items: Fitts's law needs the hand pass on small controls. The build must measure Doherty's 0.4 s target.

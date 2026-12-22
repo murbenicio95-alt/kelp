@@ -2,13 +2,22 @@ export const es = {
   meta: {
     title: "Kelp",
     description:
-      "Fitness, bienestar y crecimiento personal: un video de 60 segundos al día y un planificador de rutinas.",
+      "Próximamente: tu video, tu entrenamiento y tu minuto de calma de cada día.",
   },
+  // Translated from DLanding in docs/screens/10-devices.md. Nothing described
+  // here has shipped, so the copy uses the future tense and says so. isLater
+  // follows docs/roadmap.md: true for anything beyond its "Now" and "Next" lists.
   landing: {
-    title: "Kelp",
-    tagline: "Fitness, bienestar y crecimiento personal, un día a la vez.",
+    brand: "Kelp",
     status: "Próximamente",
+    laterStatus: "Más adelante",
     mascotLabel: "Kel, la mascota de Kelp",
+    title: "Tu video, tu entrenamiento y tu minuto de calma de cada día.",
+    intro:
+      "Elegirás casa o gimnasio. Kelp armará tu división de entrenamiento. Más adelante, te enseñará lo básico de estilo y primeras impresiones, y guiará meditaciones cortas.",
+    seeHow: "Mira cómo funciona",
+    platforms:
+      "Funcionará en la web y el teléfono. Más adelante, también en el reloj inteligente.",
     video: {
       heading: "Video de muestra",
       play: "Reproducir",
@@ -16,19 +25,60 @@ export const es = {
       seek: "Posición del video",
       timeSeparator: "de",
     },
-    featuresHeading: "Qué incluirá Kelp",
+    // \u2060 keeps "glow-up" from breaking across two lines.
+    featuresHeading: "Todo para tu glow-\u2060up, en un solo lugar",
     features: [
       {
-        title: "Un video al día",
+        title: "Video diario de 60 segundos",
         description:
-          "60 segundos, creados con IA, sobre entrenamiento, bienestar o hábitos.",
+          "Un video corto que te enseñará confianza, estilo o entrenamiento.",
+        isLater: false,
       },
       {
-        title: "Planificador de rutinas",
+        title: "Planes para casa o gimnasio",
         description:
-          "La semana de entrenamiento, organizada: empuje/tirón/piernas, torso/pierna o cuerpo completo.",
+          "Habrá divisiones de entrenamiento, calistenia y guías de ejercicios en 3D que se adaptarán a tu equipo.",
+        isLater: false,
+      },
+      {
+        title: "Minutos de calma",
+        description:
+          "Tendrás respiración guiada y meditación antes y después de entrenar.",
+        isLater: true,
+      },
+      {
+        title: "Dilo mejor",
+        description:
+          "Habrá cambios de palabras y chats de práctica que sonarán naturales en tu dialecto.",
+        isLater: true,
+      },
+      {
+        title: "Feed de la comunidad",
+        description:
+          "Podrás publicar, comentar y reportar. Todo lo que se suba pasará por una revisión de seguridad.",
+        isLater: true,
+      },
+      {
+        title: "Puntos kelp",
+        description:
+          "Ganarás kelp con tus rutinas y desbloquearás contornos de perfil.",
+        isLater: true,
       },
     ],
+    languagesHeading: "Hablará tu idioma y tu dialecto",
+    languages: [
+      { code: "es-MX", label: "Español: México" },
+      { code: "es-AR", label: "Español: Argentina" },
+      { code: "es-ES", label: "Español: España" },
+      { code: "es-CO", label: "Español: Colombia" },
+      { code: "es-CL", label: "Español: Chile" },
+      { code: "pt", label: "Português" },
+      { code: "fr", label: "Français" },
+      { code: "de", label: "Deutsch" },
+      { code: "it", label: "Italiano" },
+    ],
+    // Promise only a free account: the mockup has a paid tier (KelpPlus).
+    closing: "Crear una cuenta será gratis.",
   },
   dailyTip: {
     brand: "Kelp",

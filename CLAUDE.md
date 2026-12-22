@@ -4,14 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What Kelp is
 
-Kelp is a fitness, wellness and self-improvement app. It has two core features:
+Kelp is a fitness, wellness and self-improvement app. Its core product is two features:
 
 - **Daily video**: one new AI-generated video per day, 60 seconds long, on a fitness, wellness or self-improvement topic.
 - **Workout split planner**: users plan how their training is divided across the week (for example push/pull/legs, upper/lower or full body).
 
+They are the core product but not the first build step: `docs/roadmap.md` decides build order.
+
 ## Status
 
-What exists: a static landing page (Next.js App Router, TypeScript, Tailwind) and one hand-written sample video in `src/remotion/` (Remotion, vertical 1080x1920, 30 fps, no audio). The landing page plays it live from code with `@remotion/player` (`src/components/DailyTipPlayer.tsx`), not from the rendered MP4. That component has its own controls because Remotion's built-in ones have hardcoded English labels. Import it through `LazyDailyTipPlayer.tsx`: rendering Remotion on the server breaks `npm run build`. Supabase, Vercel, AI video generation and the planner are not set up yet. There is no test runner; when one is added, document how to run a single test here.
+What exists: a static landing page (Next.js App Router, TypeScript, Tailwind) and one hand-written sample video in `src/remotion/` (Remotion, vertical 1080x1920, 30 fps, no audio). The landing page plays it live from code with `@remotion/player` (`src/components/DailyTipPlayer.tsx`), not from the rendered MP4. That component has its own controls because Remotion's built-in ones have hardcoded English labels. Import it through `LazyDailyTipPlayer.tsx`: rendering Remotion on the server breaks `npm run build`. Supabase, Vercel, AI video generation and the planner are not set up yet. The landing page copy is translated from `DLanding` in `docs/screens/10-devices.md`, in the future tense because nothing it describes has shipped. Items in the "Now" and "Next" lists of `docs/roadmap.md` are marked "Próximamente", everything after that "Más adelante". Promise only that creating an account will be free, because a paid tier (Kelp+) is planned. Its log in, sign up, store and legal links are left out until those pages exist. Never add counters, reviews or numbers that are not real. There is no test runner; when one is added, document how to run a single test here.
 
 Read `AGENTS.md` before writing Next.js code: this version differs from older ones.
 
@@ -26,9 +28,16 @@ Read `AGENTS.md` before writing Next.js code: this version differs from older on
 
 Keep `remotion` and all `@remotion/*` packages on the same exact version. Remotion's bundler does not know the `@/` alias, so use relative imports in `src/remotion/`.
 
+## Project docs
+
+- `docs/design.md`: the source of truth for colors, fonts and motion. Where the Design section below differs, `docs/design.md` wins.
+- `docs/screens.md`: index of the mockup screens. Before building a screen, read its area file in `docs/screens/` and use the exact wording there, translated as described below. Do not rewrite it.
+- `docs/roadmap.md`: decides build order: what ships in version one and what is held for later. Check it before starting a feature.
+
 ## Product rules
 
 - **Spanish first.** Write all user-facing text in Spanish: UI, video scripts, captions, emails and error messages. Other languages may come later, so UI strings go in `src/messages/es.ts`, not in components.
+- **Translating the mockup.** The mockup text is in English. Translate it into neutral Latin American Spanish, addressing the user as "tú", and keep the meaning exact: do not add, drop or soften anything.
 - Code, identifiers, comments and commits are in English.
 - **Free stack.** Everything should run on free tiers. Raise it with the user before adding a paid service or anything likely to exceed a free limit.
 
@@ -59,17 +68,21 @@ Required before launch:
 
 ## Design
 
-- **Kel**: the mascot, a small green kelp character with a leaf crown.
+Summary of `docs/design.md`, which has the full palette, motion classes and accessibility floors.
+
+- **Kel**: the mascot, small, round and green, with a leaf crown, a simple face, arms and legs.
 - **Kelpo**: Kel's buff gym version.
 - **Clothing**: drawn as layers that never cover Kel's eyes or mouth.
-- **Background**: dark teal gradient, `#0B3B3C` (top) to `#062426` (bottom).
-- **Text**: `#EAFBF3`, muted `#C6E8DC`.
-- **Accent greens**: `#3FE0A0` and `#18BE7A`.
-- **Borders** `#1B6666`, **warning** `#F2C14E`, **error** `#FF9C94`.
+- **Background**: animated gradient, `#083F43`, `#0A6556`, `#0C7C56`, `#083F43`. Dark surfaces on top of it use `#062E32`.
+- **Text**: `#EAFBF3`, or muted `#C6E8DC`. Never green.
+- **Greens** `#3FE0A0` and `#18BE7A`: only for accents, buttons and icons on dark surfaces.
+- **Borders** `#0A6B4A`, **warning** `#F2C14E`, **error** `#FF9C94`.
 - **Fonts**: Bricolage Grotesque for headings, Figtree for body text.
-- **Buttons**: translucent glass with background blur, not pill-shaped (see Rules).
+- **Buttons**: primary is solid green with dark text. Others are glass. Radius 16px, never a pill.
 
-Colors and fonts are defined as Tailwind tokens in `src/app/globals.css`; use those instead of hex values. `src/components/Kel.tsx` is a first draft of Kel; Kelpo is not drawn yet. The scenes inside the sample video do not follow this section yet.
+Measured contrast (WCAG AA needs 4.5): directly on the gradient, `#EAFBF3` is at least 4.86, but `#C6E8DC` drops to 3.96 and text on a glass button to 3.61. So use only `#EAFBF3` directly on the gradient, and put muted text and glass buttons on dark surfaces.
+
+Colors and fonts are defined as Tailwind tokens in `src/app/globals.css`; use those instead of hex values. Rendered videos do not load that file, so `src/remotion/DailyTip.tsx` repeats the colors and gradient and loads the fonts itself: change both together. `src/components/Kel.tsx` is a first draft of Kel; Kelpo is not drawn yet.
 
 ## Planned stack
 
@@ -91,5 +104,4 @@ Ask the user rather than assuming:
 
 - Which tool generates the video, and whether it has a usable free tier
 - Whether the daily video is published automatically or reviewed first
-- Whether the app needs accounts from day one
-- Which variety of Spanish to use (neutral Latin American, Spain or other)
+- Which ages count as a teen, and how the app asks

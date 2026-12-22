@@ -61,14 +61,16 @@ const Controls = ({
   }, [playerRef]);
 
   const total = formatTime(DURATION_IN_FRAMES);
+  const elapsed =
+    frame === DURATION_IN_FRAMES - 1 ? total : formatTime(frame);
   const progress = `${(frame / (DURATION_IN_FRAMES - 1)) * 100}%`;
 
   return (
-    <div className="mt-4 flex items-center gap-4">
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 rounded-2xl border border-line bg-surface p-3">
       <button
         type="button"
         onClick={(event) => playerRef.current?.toggle(event)}
-        className="glass-button min-h-11 min-w-28 px-4 font-semibold"
+        className="primary-button min-h-11 min-w-28 px-4 font-semibold"
       >
         {playing ? t.pause : t.play}
       </button>
@@ -83,12 +85,12 @@ const Controls = ({
           onSeek();
         }}
         aria-label={t.seek}
-        aria-valuetext={`${formatTime(frame)} ${t.timeSeparator} ${total}`}
-        className="seek-slider h-11 min-w-0 flex-1"
+        aria-valuetext={`${elapsed} ${t.timeSeparator} ${total}`}
+        className="seek-slider order-first h-11 w-full min-w-0 sm:order-none sm:w-auto sm:flex-1"
         style={{ "--progress": progress } as CSSProperties}
       />
-      <span className="text-sm text-muted tabular-nums">
-        {formatTime(frame)}
+      <span className="whitespace-nowrap text-foreground tabular-nums">
+        {elapsed} / {total}
       </span>
     </div>
   );
@@ -106,23 +108,30 @@ export const DailyTipPlayer = () => {
   const [hasSeeked, setHasSeeked] = useState(false);
 
   return (
-    <div className="w-full max-w-xs">
-      <Player
-        ref={playerRef}
-        component={DailyTip}
-        durationInFrames={DURATION_IN_FRAMES}
-        fps={FPS}
-        compositionWidth={WIDTH}
-        compositionHeight={HEIGHT}
-        clickToPlay
-        moveToBeginningWhenEnded={false}
-        renderPoster={renderPoster}
-        posterFillMode="composition-size"
-        showPosterWhenUnplayed={!hasSeeked}
-        showPosterWhenEnded
-        className="rounded-xl ring-1 ring-line"
-        style={{ width: "100%" }}
-      />
+    <div className="mx-auto w-full max-w-md">
+      {/* Not clickToPlay: with a composition-size poster, Remotion handles the
+          click twice, so the video would start and pause at once. */}
+      <div
+        className="cursor-pointer"
+        onClick={(event) => playerRef.current?.toggle(event)}
+      >
+        <Player
+          ref={playerRef}
+          component={DailyTip}
+          durationInFrames={DURATION_IN_FRAMES}
+          fps={FPS}
+          compositionWidth={WIDTH}
+          compositionHeight={HEIGHT}
+          clickToPlay={false}
+          moveToBeginningWhenEnded={false}
+          renderPoster={renderPoster}
+          posterFillMode="composition-size"
+          showPosterWhenUnplayed={!hasSeeked}
+          showPosterWhenEnded
+          className="rounded-2xl ring-4 ring-surface"
+          style={{ width: "100%" }}
+        />
+      </div>
       <Controls playerRef={playerRef} onSeek={() => setHasSeeked(true)} />
     </div>
   );

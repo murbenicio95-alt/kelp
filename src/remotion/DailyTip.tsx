@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { loadFont } from "@remotion/google-fonts/Geist";
+import { loadFont as loadHeadingFont } from "@remotion/google-fonts/BricolageGrotesque";
+import { loadFont as loadBodyFont } from "@remotion/google-fonts/Figtree";
 import {
   AbsoluteFill,
   Easing,
@@ -11,8 +12,12 @@ import {
 import { es } from "../messages/es";
 import { Squat } from "./Squat";
 
-const { fontFamily } = loadFont("normal", {
-  weights: ["400", "600"],
+const { fontFamily: headingFont } = loadHeadingFont("normal", {
+  weights: ["600", "700"],
+  subsets: ["latin"],
+});
+const { fontFamily: bodyFont } = loadBodyFont("normal", {
+  weights: ["400", "500"],
   subsets: ["latin"],
 });
 
@@ -40,12 +45,21 @@ export const DURATION_IN_FRAMES = Object.values(SCENES).reduce(
   0,
 );
 
+// Same values as src/app/globals.css, which is not loaded when rendering a video.
 const colors = {
-  background: "#0d1a14",
-  foreground: "#e6efe8",
-  muted: "#a3b8ab",
-  accent: "#7fd0a5",
-  line: "#294236",
+  surface: "#062e32",
+  foreground: "#eafbf3",
+  accent: "#3fe0a0",
+  accentDeep: "#18be7a",
+  line: "#0a6b4a",
+};
+
+const GRADIENT_PERIOD = 8 * FPS;
+
+const panel = {
+  backgroundColor: colors.surface,
+  border: `3px solid ${colors.line}`,
+  borderRadius: 48,
 };
 
 const clamp = {
@@ -100,9 +114,9 @@ const Brand = ({ caption }: { caption: string }) => (
     <Rise>
       <div
         style={{
-          color: colors.accent,
+          fontFamily: headingFont,
           fontSize: 340,
-          fontWeight: 600,
+          fontWeight: 700,
           letterSpacing: "-0.04em",
           lineHeight: 1.1,
         }}
@@ -119,15 +133,22 @@ const Brand = ({ caption }: { caption: string }) => (
 const Statement = ({ heading, body }: { heading: string; body: string }) => (
   <Scene>
     <Rise>
-      <div style={{ fontSize: 128, fontWeight: 600, lineHeight: 1.1 }}>
+      <div
+        style={{
+          fontFamily: headingFont,
+          fontSize: 128,
+          fontWeight: 700,
+          lineHeight: 1.1,
+        }}
+      >
         {heading}
       </div>
     </Rise>
     <Rise at={40}>
       <div
         style={{
-          color: colors.muted,
-          fontSize: 60,
+          fontSize: 64,
+          fontWeight: 500,
           lineHeight: 1.4,
           marginTop: 56,
         }}
@@ -163,33 +184,38 @@ const Practice = () => {
 
   return (
     <Scene>
-      <div style={{ fontSize: 76, fontWeight: 600 }}>{t.practice.heading}</div>
-      <div style={{ color: colors.muted, fontSize: 52, marginTop: 12 }}>
+      <div style={{ fontFamily: headingFont, fontSize: 76, fontWeight: 600 }}>
+        {t.practice.heading}
+      </div>
+      <div style={{ fontSize: 56, fontWeight: 500, marginTop: 12 }}>
         {t.practice.repetition} {rep + 1}/{REPS}
       </div>
-      <div
-        style={{
-          borderBottom: `6px solid ${colors.line}`,
-          display: "flex",
-          justifyContent: "center",
-          marginTop: 40,
-        }}
-      >
-        <Squat depth={depth} color={colors.accent} />
-      </div>
-      <div
-        style={{
-          alignItems: "baseline",
-          display: "flex",
-          fontSize: 150,
-          fontVariantNumeric: "tabular-nums",
-          fontWeight: 600,
-          justifyContent: "space-between",
-          marginTop: 32,
-        }}
-      >
-        <span>{cue}</span>
-        <span style={{ color: colors.accent }}>{secondsLeft}</span>
+      {/* Green is only readable on a dark surface, not on the gradient. */}
+      <div style={{ ...panel, marginTop: 40, padding: "24px 56px" }}>
+        <div
+          style={{
+            borderBottom: `6px solid ${colors.accentDeep}`,
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
+          <Squat depth={depth} color={colors.accent} />
+        </div>
+        <div
+          style={{
+            alignItems: "baseline",
+            display: "flex",
+            fontFamily: headingFont,
+            fontSize: 150,
+            fontVariantNumeric: "tabular-nums",
+            fontWeight: 600,
+            justifyContent: "space-between",
+            marginTop: 16,
+          }}
+        >
+          <span>{cue}</span>
+          <span style={{ color: colors.accent }}>{secondsLeft}</span>
+        </div>
       </div>
     </Scene>
   );
@@ -198,14 +224,16 @@ const Practice = () => {
 const Recap = () => (
   <Scene>
     <Rise>
-      <div style={{ fontSize: 108, fontWeight: 600 }}>{t.recap.heading}</div>
+      <div style={{ fontFamily: headingFont, fontSize: 108, fontWeight: 700 }}>
+        {t.recap.heading}
+      </div>
     </Rise>
-    <div style={{ marginTop: 48 }}>
+    <div style={{ ...panel, marginTop: 48, padding: "8px 48px" }}>
       {t.recap.points.map((point, index) => (
         <Rise key={point} at={25 + index * 25}>
           <div
             style={{
-              borderTop: `3px solid ${colors.line}`,
+              borderTop: index > 0 ? `3px solid ${colors.line}` : undefined,
               fontSize: 68,
               padding: "40px 0",
             }}
@@ -216,21 +244,39 @@ const Recap = () => (
       ))}
     </div>
     <Rise at={110}>
-      <div style={{ color: colors.muted, fontSize: 48, marginTop: 24 }}>
+      <div style={{ fontSize: 50, fontWeight: 500, marginTop: 24 }}>
         {t.recap.safety}
       </div>
     </Rise>
   </Scene>
 );
 
+/** The drifting page gradient, driven by the frame so that it renders to MP4. */
+const Background = () => {
+  const frame = useCurrentFrame();
+  const drift = (1 - Math.cos((2 * Math.PI * frame) / GRADIENT_PERIOD)) / 2;
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundImage:
+          "linear-gradient(120deg, #083f43, #0a6556, #0c7c56, #083f43)",
+        backgroundPosition: `${drift * 100}% 50%`,
+        backgroundSize: "300% 300%",
+      }}
+    />
+  );
+};
+
 export const DailyTip = () => (
   <AbsoluteFill
     style={{
-      backgroundColor: colors.background,
       color: colors.foreground,
-      fontFamily,
+      fontFamily: bodyFont,
+      textAlign: "left",
     }}
   >
+    <Background />
     <Series>
       <Series.Sequence durationInFrames={SCENES.intro}>
         <Brand caption={t.label} />

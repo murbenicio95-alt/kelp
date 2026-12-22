@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
+/* Values from docs/design.md. */
 :root {
   color-scheme: dark;
-  --background-top: #0b3b3c;
-  --background-bottom: #062426;
+  --background: #04251f;
+  --surface: #062e32;
   --foreground: #eafbf3;
   --muted: #c6e8dc;
   --accent: #3fe0a0;
   --accent-deep: #18be7a;
-  --line: #1b6666;
+  --line: #0a6b4a;
   --warning: #f2c14e;
   --error: #ff9c94;
 }
 
 @theme inline {
-  --color-background: var(--background-bottom);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -28,14 +30,10 @@
 
 @layer base {
   html {
-    background-color: var(--background-bottom);
+    background-color: var(--background);
   }
 
   body {
-    background-image: linear-gradient(
-      var(--background-top),
-      var(--background-bottom)
-    );
     color: var(--foreground);
     font-family: var(--font-figtree), sans-serif;
   }
@@ -47,8 +45,69 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--foreground);
     outline-offset: 3px;
+  }
+}
+
+/* Page background. Text placed directly on it must be --foreground: --muted
+   and the greens fail WCAG AA where the gradient is lightest. */
+.kg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, #083f43, #0a6556, #0c7c56, #083f43);
+  background-size: 300% 300%;
+  animation: sh 8s ease infinite;
+}
+
+.bob {
+  animation: bob 4s ease-in-out infinite;
+}
+
+@keyframes sh {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@utility primary-button {
+  border-radius: 16px;
+  background-image: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-deep)
+  );
+  color: var(--background);
+  cursor: pointer;
+  transition: filter 150ms;
+
+  &:hover {
+    filter: brightness(1.08);
   }
 }
 
@@ -77,19 +136,5 @@
     border: none;
     border-radius: 50%;
     background: var(--accent);
-  }
-}
-
-@utility glass-button {
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 0.625rem;
-  background-color: color-mix(in srgb, var(--accent) 16%, transparent);
-  backdrop-filter: blur(12px);
-  color: var(--foreground);
-  cursor: pointer;
-  transition: background-color 150ms;
-
-  &:hover {
-    background-color: color-mix(in srgb, var(--accent) 28%, transparent);
   }
 }

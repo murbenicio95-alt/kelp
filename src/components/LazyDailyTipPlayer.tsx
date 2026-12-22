@@ -10,8 +10,8 @@ export const LazyDailyTipPlayer = dynamic(
     ssr: false,
     // Same size as the player and its controls, to avoid a layout shift.
     loading: () => (
-      <div className="w-full max-w-xs pb-15">
-        <div className="aspect-9/16 rounded-xl bg-line" />
+      <div className="mx-auto w-full max-w-md pb-32.5 sm:pb-21.5">
+        <div className="aspect-9/16 rounded-2xl bg-surface" />
       </div>
     ),
   },
